@@ -1,8 +1,7 @@
 # Dependencies
 node_modules/
 
-# Environment variables (IMPORTANT : ne jamais push les clés privées !)
-.env
+# Environment variables 
 
 # Build
 client/dist/

@@ -2,16 +2,10 @@ import React from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import {Sidebar, Navbar} from './components';
-import { CampaignDetails, CreateCampaign, Home, Profile } from './pages';
-import { useStateContext } from './context';
-
+import { CampaignDetails, CreateCampaign, Home, Profile, PaymentHistory, Withdraw } from './pages';
 const App = () => {
-  const { isDarkMode } = useStateContext();
-
   return (
-    <div className={`relative sm:p-8 p-4 min-h-screen flex flex-row ${
-      isDarkMode ? 'bg-[#13131a]' : 'bg-[#f8f9fa]'
-    }`}>
+    <div className="relative sm:p-8 p-4 min-h-screen flex flex-row bg-[#09090b]">
       <div className="sm:flex hidden mr-10 relative">
         <Sidebar />
       </div>
@@ -24,6 +18,8 @@ const App = () => {
           <Route path="/profile" element={<Profile />} />
           <Route path="/create-campaign" element={<CreateCampaign />} />
           <Route path="/campaign-details/:id" element={<CampaignDetails />} />
+          <Route path="/payment-history" element={<PaymentHistory />} />
+          <Route path="/withdraw" element={<Withdraw />} />
         </Routes>
       </div>
     </div>

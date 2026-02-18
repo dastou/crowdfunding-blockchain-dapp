@@ -1,6 +1,6 @@
 import React, { useContext, createContext, useState, useEffect } from 'react';
 
-import { useAddress, useContract, useMetamask, useContractWrite } from '@thirdweb-dev/react';
+import { useAddress, useContract, useMetamask, useContractWrite, useDisconnect } from '@thirdweb-dev/react';
 import { ethers } from 'ethers';
 
 const StateContext = createContext();
@@ -11,22 +11,16 @@ export const StateContextProvider = ({ children }) => {
 
   const address = useAddress();
   const connect = useMetamask();
+  const disconnect = useDisconnect();
 
   // États pour recherche et tri
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('date'); // 'date', 'amount', 'popularity'
 
-  // État pour le thème (mode sombre/clair)
-  const [isDarkMode, setIsDarkMode] = useState(true);
-
-  // Appliquer le thème au body
+  // Appliquer le fond au body
   useEffect(() => {
-    if (isDarkMode) {
-      document.body.style.backgroundColor = '#13131a';
-    } else {
-      document.body.style.backgroundColor = '#f8f9fa';
-    }
-  }, [isDarkMode]);
+    document.body.style.backgroundColor = '#09090b';
+  }, []);
 
   const publishCampaign = async (form) => {
     try {
@@ -143,6 +137,7 @@ export const StateContextProvider = ({ children }) => {
         address,
         contract,
         connect,
+        disconnect,
         createCampaign: publishCampaign,
         getCampaigns,
         getUserCampaigns,
@@ -152,8 +147,6 @@ export const StateContextProvider = ({ children }) => {
         setSearchQuery,
         sortBy,
         setSortBy,
-        isDarkMode,
-        setIsDarkMode
       }}
     >
       {children}

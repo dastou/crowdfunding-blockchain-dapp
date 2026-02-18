@@ -21,21 +21,22 @@ root.render(
           toastOptions={{
             duration: 4000,
             style: {
-              background: '#1c1c24',
-              color: '#fff',
-              border: '1px solid #3a3a43',
+              background: '#0f0f12',
+              color: '#ededed',
+              border: '1px solid #1e1e23',
+              fontSize: '14px',
             },
             success: {
               duration: 5000,
               iconTheme: {
-                primary: '#4acd8d',
+                primary: '#22c55e',
                 secondary: '#fff',
               },
             },
             error: {
               duration: 5000,
               iconTheme: {
-                primary: '#f87171',
+                primary: '#ef4444',
                 secondary: '#fff',
               },
             },
